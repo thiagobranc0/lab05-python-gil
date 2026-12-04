@@ -325,7 +325,39 @@ de CPU, mas cada runner mede os 6 interpretadores: essa diferença fica no fator
 
 ### Replicação
 
-_Aguardando a replicação (#13): uma coleta completa em outro horário, comparada aqui com a principal._
+Principal = `20261120-2001_completo_44807518024`; replicação 1 = `20261204-1930_completo_47408984534`. A replicação repete o mesmo desenho em outro horário (outros runners). **A conclusão se mantém** quando a decisão é a mesma na principal e em cada replicação: no Q1 e no Q2, o lado do IC 95 % em relação a 1; no Q3, se sem GIL o speedup com 4 threads é ≥ 1,2× o da compilação padrão ("sem GIL ganha"), ≤ o inverso ("com GIL ganha") ou fica entre os dois ("empate").
+
+**Q1 · speedup sobre a 3.13**
+
+| Comparação | Principal | Replicação 1 | IC 95 % (principal) | Conclusão mantida? |
+|---|---|---|---|---|
+| 3.14 × 3.13 | 1,163× | 1,157× | acima de 1 | ✅ sim |
+| 3.15 × 3.13 | 1,201× | 1,195× | acima de 1 | ✅ sim |
+
+**Q2 · custo sem GIL (uma thread)**
+
+| Comparação | Principal | Replicação 1 | IC 95 % (principal) | Conclusão mantida? |
+|---|---|---|---|---|
+| 3.13t ÷ 3.13 | 33,4 % | 35,6 % | acima de 1 | ✅ sim |
+| 3.14t ÷ 3.14 | 10,5 % | 10,4 % | acima de 1 | ✅ sim |
+| 3.15t ÷ 3.15 | 11,4 % | 12,1 % | acima de 1 | ✅ sim |
+
+**Q3 · speedup sem GIL com 4 threads**
+
+| Carga | Versão | Principal | Replicação 1 | Decisão (principal) | Conclusão mantida? |
+|---|---|---|---|---|---|
+| CPU em Python puro | 3.13 | 2,03× | 1,95× | sem GIL ganha | ✅ sim |
+| CPU em Python puro | 3.14 | 2,06× | 2,00× | sem GIL ganha | ✅ sim |
+| CPU em Python puro | 3.15 | 1,95× | 1,90× | sem GIL ganha | ✅ sim |
+| hashlib (controle) | 3.13 | 3,72× | 3,52× | empate | ✅ sim |
+| hashlib (controle) | 3.14 | 3,73× | 3,52× | empate | ✅ sim |
+| hashlib (controle) | 3.15 | 3,72× | 3,53× | empate | ✅ sim |
+| JSON (cópia por thread) | 3.13 | 1,92× | 1,84× | sem GIL ganha | ✅ sim |
+| JSON (cópia por thread) | 3.14 | 1,94× | 1,87× | sem GIL ganha | ✅ sim |
+| JSON (cópia por thread) | 3.15 | 1,95× | 1,88× | sem GIL ganha | ✅ sim |
+| JSON (objeto compartilhado) | 3.13 | 1,83× | 1,77× | sem GIL ganha | ✅ sim |
+| JSON (objeto compartilhado) | 3.14 | 1,90× | 1,83× | sem GIL ganha | ✅ sim |
+| JSON (objeto compartilhado) | 3.15 | 0,96× | 0,94× | empate | ✅ sim |
 
 ## 6. Ameaças à validade
 
@@ -374,6 +406,7 @@ acesso em 22/11/2026), e o `python3.15` está em prévia pública, fora do SLA
 
 | Execução | Modo | Blocos | Validação | Avisos |  |
 |---|---|---|---|---|---|
+| `20261204-1930_completo_47408984534` | completo | 10 | ✅ | 1 | [relatório](data/processed/20261204-1930_completo_47408984534/VALIDACAO.md) |
 | `20261120-2001_completo_44807518024` | completo | 10 | ✅ | 1 | [relatório](data/processed/20261120-2001_completo_44807518024/VALIDACAO.md) |
 | `20261120-1758_piloto_44788346764` | piloto | 2 | ✅ | 0 | [relatório](data/processed/20261120-1758_piloto_44788346764/VALIDACAO.md) |
 
